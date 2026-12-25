@@ -1,0 +1,55 @@
+name: Build (Linux tar.gz, Windows, Android GeckoView)
+
+# UNVERIFIED: written without running. Manual trigger only until a run succeeds.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android /opt/hostedtoolcache/CodeQL
+          df -h /
+      - run: bash scripts/build-gecko.sh linux
+      - uses: actions/upload-artifact@v4
+        with: { name: hongo-linux-targz, path: out/ }
+
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android /opt/hostedtoolcache/CodeQL
+          df -h /
+      - run: bash scripts/build-gecko.sh android
+      - uses: actions/upload-artifact@v4
+        with: { name: hongo-android-geckoview, path: out/ }
+
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install MozillaBuild
+        shell: pwsh
+        run: |
+          Invoke-WebRequest https://ftp.mozilla.org/pub/mozilla/libraries/win32/MozillaBuildSetup-Latest.exe -OutFile mb.exe
+          Start-Process -Wait -FilePath .\mb.exe -ArgumentList '/S'
+      - name: Build
+        shell: pwsh
+        run: |
+          $p = $env:GITHUB_WORKSPACE -replace '\\','/'
+          $p = '/' + $p.Substring(0,1).ToLower() + $p.Substring(2)
+          & C:\mozilla-build\start-shell.bat -no-start-hg -c "cd $p && bash scripts/build-gecko.sh windows"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@v4
+        with: { name: hongo-windows-zip, path: out/ }
