@@ -1,0 +1,30 @@
+name: Repository validation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate project foundation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Verify required project files
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s README.md
+          test -s LICENSE
+          test -s CONTRIBUTING.md
+          test -s docs/ARCHITECTURE.md
+          grep -q 'Mozilla Public License' LICENSE
+          grep -q 'MPL-2.0' README.md
+          echo 'HONGO foundation files are present.'
