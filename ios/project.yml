@@ -1,0 +1,25 @@
+name: HONGO
+options:
+  bundleIdPrefix: mn.andarstudio
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  HONGO:
+    type: application
+    platform: iOS
+    sources:
+      - HONGO
+    info:
+      path: HONGO/Info.plist
+      properties:
+        CFBundleDisplayName: HONGO
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: mn.andarstudio.hongo
+        SWIFT_VERSION: "5.0"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon

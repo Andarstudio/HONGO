@@ -1,0 +1,24 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Suspicious download</title>
+<style>
+  body { background:#000; color:#fff; font:16px system-ui,sans-serif; max-width:640px; margin:40px auto; padding:0 16px; }
+  h1 { color:#ff5252; font-size:22px; }
+  button { border:1px solid #333; border-radius:8px; padding:10px 18px; margin-right:8px; cursor:pointer; color:#fff; background:#1a1a1a; }
+  #del { background:#b71c1c; border-color:#b71c1c; }
+  li { margin:8px 0; }
+  small { color:#9a9a9a; }
+</style>
+</head>
+<body>
+<h1>This download looks suspicious</h1>
+<p id="name"></p>
+<ul id="signals"></ul>
+<p><small>These are simple warning signs, not a virus scan. No warning does not mean a file is safe, and a warning does not prove it is malicious.</small></p>
+<button id="del">Delete download</button>
+<button id="keep">Keep anyway</button>
+<script src="warning.js"></script>
+</body>
+</html>

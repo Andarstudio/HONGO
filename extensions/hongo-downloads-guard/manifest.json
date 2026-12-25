@@ -1,0 +1,9 @@
+{
+  "manifest_version": 2,
+  "name": "HONGO Download Guard",
+  "version": "0.1.0",
+  "description": "Pauses suspicious downloads and asks before keeping them.",
+  "browser_specific_settings": { "gecko": { "id": "downloads-guard@andarstudio" } },
+  "permissions": ["downloads", "tabs"],
+  "background": { "scripts": ["background.js"] }
+}

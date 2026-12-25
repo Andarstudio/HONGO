@@ -1,0 +1,45 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>HONGO Theme Studio</title>
+<style>
+  body { background:#000; color:#fff; font:15px system-ui,sans-serif; max-width:720px; margin:24px auto; padding:0 16px; }
+  h1 { font-size:22px; } h2 { font-size:16px; margin-top:28px; color:#00e5ff; }
+  button { background:#1a1a1a; color:#fff; border:1px solid #333; border-radius:8px; padding:8px 14px; cursor:pointer; margin:4px 4px 4px 0; }
+  button:hover, button.on { border-color:#00e5ff; }
+  input[type=text] { background:#111; color:#fff; border:1px solid #333; border-radius:8px; padding:8px; }
+  label { display:inline-block; margin:6px 14px 6px 0; }
+  #status { color:#9a9a9a; margin-top:12px; }
+</style>
+</head>
+<body>
+<h1>HONGO Theme Studio</h1>
+
+<h2>Presets</h2>
+<button id="presetBlack">Black</button>
+<button id="presetLight">Light</button>
+
+<h2>Custom theme</h2>
+<div>
+  <label>Frame <input type="color" id="cFrame" value="#000000"></label>
+  <label>Toolbar <input type="color" id="cToolbar" value="#0a0a0a"></label>
+  <label>Text <input type="color" id="cText" value="#ffffff"></label>
+  <label>Accent <input type="color" id="cAccent" value="#00e5ff"></label>
+  <label>Address bar <input type="color" id="cField" value="#1a1a1a"></label>
+</div>
+<input type="text" id="cName" placeholder="Theme name">
+<button id="saveCustom">Save and apply</button>
+<div id="customList"></div>
+
+<h2>Wallpaper (browser frame)</h2>
+<div id="wpPresets"></div>
+<label>Your image <input type="file" id="wpFile" accept="image/*"></label>
+<button id="wpClear">Remove wallpaper</button>
+<div id="wpState"></div>
+
+<div id="status"></div>
+<script src="themes.js"></script>
+<script src="studio.js"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  body { background:#000; color:#fff; font:14px system-ui,sans-serif; margin:0; padding:10px; }
+  input, select, button { background:#111; color:#fff; border:1px solid #333; border-radius:6px; padding:6px; margin:2px 0; width:100%; box-sizing:border-box; }
+  button { cursor:pointer; } button:hover { border-color:#00e5ff; }
+  .folder { color:#00e5ff; margin-top:10px; font-weight:600; }
+  .bm { padding:5px 4px; cursor:pointer; border-radius:6px; display:flex; justify-content:space-between; gap:6px; }
+  .bm:hover { background:#1a1a1a; }
+  .bm small { color:#8a8a8a; display:block; }
+  .x { width:auto; padding:0 8px; }
+  details { margin-top:10px; }
+</style>
+</head>
+<body>
+<input id="q" type="text" placeholder="Search bookmarks">
+<details>
+  <summary>Add website</summary>
+  <input id="name" type="text" placeholder="Name">
+  <input id="domain" type="text" placeholder="Domain (example.com)">
+  <select id="folder"></select>
+  <button id="add">Add</button>
+  <input id="folderName" type="text" placeholder="New folder name">
+  <button id="addFolder">Create folder</button>
+  <div id="msg"></div>
+</details>
+<div id="tree"></div>
+<script src="sidebar.js"></script>
+</body>
+</html>

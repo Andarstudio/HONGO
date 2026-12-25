@@ -1,0 +1,12 @@
+{
+  "policies": {
+    "SearchEngines": { "Default": "DuckDuckGo" },
+    "DisableTelemetry": true,
+    "DisableFirefoxStudies": true,
+    "UserMessaging": {
+      "ExtensionRecommendations": false,
+      "FeatureRecommendations": false,
+      "SkipOnboarding": true
+    }
+  }
+}

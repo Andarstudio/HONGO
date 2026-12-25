@@ -1,0 +1,58 @@
+name: Static checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: JSON files parse
+        run: |
+          set -e
+          for f in distribution/policies.json extensions/*/manifest.json; do
+            python3 -m json.tool "$f" > /dev/null
+          done
+      - name: Extension manifests have an id
+        run: |
+          set -e
+          for f in extensions/*/manifest.json; do
+            python3 -c "import json,sys; m=json.load(open(sys.argv[1])); m['browser_specific_settings']['gecko']['id']" "$f"
+          done
+      - name: JavaScript syntax
+        run: |
+          set -e
+          for f in extensions/*/*.js; do node --check "$f"; done
+      - name: Shell and Python syntax
+        run: |
+          set -e
+          for f in scripts/*.sh; do bash -n "$f"; done
+          python3 -m py_compile scripts/*.py
+      - name: Icon generator runs
+        run: |
+          set -e
+          python3 -m pip install --quiet pillow || python3 -m pip install --quiet --break-system-packages pillow
+          python3 scripts/make-icons.py --out /tmp/icons --ios /tmp/ios-icon.png
+          test -s /tmp/icons/hongo.ico && test -s /tmp/ios-icon.png
+      - name: Extensions pack
+        run: |
+          set -e
+          python3 - <<'EOF'
+          import json, os, zipfile
+          for d in sorted(os.listdir("extensions")):
+              p = os.path.join("extensions", d)
+              ext_id = json.load(open(os.path.join(p, "manifest.json")))["browser_specific_settings"]["gecko"]["id"]
+              with zipfile.ZipFile("/tmp/" + ext_id + ".xpi", "w") as z:
+                  for dp, _, fn in os.walk(p):
+                      for n in fn:
+                          z.write(os.path.join(dp, n), os.path.relpath(os.path.join(dp, n), p))
+              print("ok", ext_id)
+          EOF

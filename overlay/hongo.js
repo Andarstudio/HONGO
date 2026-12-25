@@ -9,3 +9,7 @@ pref("browser.newtabpage.activity-stream.telemetry", false);
 pref("app.shield.optoutstudies.enabled", false);
 pref("browser.safebrowsing.downloads.remote.enabled", false);
 pref("browser.contentblocking.category", "strict");
+// Bundled HONGO extensions are unsigned; this only works on unbranded/ESR builds like ours.
+pref("xpinstall.signatures.required", false);
+pref("extensions.installDistroAddons", true);
+pref("extensions.autoDisableScopes", 0);

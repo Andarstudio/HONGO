@@ -15,12 +15,12 @@ case "$PLATFORM" in
   linux)
     ./mach package
     PKG="$(ls obj-hongo-linux/dist/*.tar.* | head -n1)"
-    T="$(mktemp -d)"; tar -xf "$PKG" -C "$T"
-    tar -czf "$ROOT/out/hongo-linux-x86_64.tar.gz" -C "$T" .
+    python3 "$ROOT/scripts/hongo_pack.py" "$PKG" "$ROOT/out/hongo-linux-x86_64.tar.gz" targz
     ;;
   windows)
     ./mach package
-    cp obj-hongo-win/dist/*.zip "$ROOT/out/"
+    PKG="$(ls obj-hongo-win/dist/*.zip | head -n1)"
+    python3 "$ROOT/scripts/hongo_pack.py" "$PKG" "$ROOT/out/hongo-windows-x86_64.zip" zip
     ;;
   android)
     ./mach android archive-geckoview

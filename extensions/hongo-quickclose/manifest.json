@@ -3,6 +3,8 @@
   "name": "HONGO Quick Close",
   "version": "0.1.0",
   "description": "Closes all private windows (and their temporary data) in one click.",
+  "browser_specific_settings": { "gecko": { "id": "quickclose@andarstudio" } },
+  "incognito": "spanning",
   "browser_action": { "default_title": "Quick Close private tabs" },
   "background": { "scripts": ["background.js"] },
   "permissions": ["tabs"]

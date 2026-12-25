@@ -1,0 +1,16 @@
+{
+  "manifest_version": 2,
+  "name": "HONGO Bookmarks",
+  "version": "0.1.0",
+  "description": "Bookmarks sidebar with folders and manual website entry (name + domain).",
+  "browser_specific_settings": { "gecko": { "id": "bookmarks@andarstudio" } },
+  "permissions": ["bookmarks", "tabs"],
+  "sidebar_action": {
+    "default_title": "HONGO Bookmarks",
+    "default_panel": "sidebar.html",
+    "open_at_install": false
+  },
+  "commands": {
+    "_execute_sidebar_action": { "suggested_key": { "default": "Alt+Shift+B" } }
+  }
+}
