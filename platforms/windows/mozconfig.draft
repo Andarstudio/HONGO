@@ -1,0 +1,11 @@
+# HONGO Windows mozconfig -- DRAFT, UNTESTED
+# Not active: browser/branding/hongo does not exist yet and no Gecko tree is pinned.
+ac_add_options --enable-application=browser
+ac_add_options --enable-release
+ac_add_options --disable-tests
+ac_add_options --disable-crashreporter
+ac_add_options --disable-updater
+ac_add_options --with-branding=browser/branding/hongo
+ac_add_options --without-google-safebrowsing-api-keyfile
+ac_add_options --without-google-location-service-api-keyfile
+mk_add_options MOZ_OBJDIR=@TOPSRCDIR@/obj-hongo-win
